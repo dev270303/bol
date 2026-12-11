@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1c1b4b">
+<title>Bol — a voice for anyone who can't speak right now</title>
+<meta name="description" content="After a stroke, surgery, on a ventilator, or for a child who is non-verbal: tap a picture and the phone says it out loud, in English or Hindi. Free, offline, no sign-up.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script defer src="board.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">बोल</span><span>Bol</span></div>
+    <div class="top-r">
+      <button class="lang" id="langBtn" aria-label="Switch language">EN · हि</button>
+      <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    </div>
+  </header>
+
+  <div class="say" id="sayBar">
+    <div class="said" id="said" aria-live="polite"><span class="ph" id="ph">Tap a picture. The phone will say it out loud.</span></div>
+    <button class="big-btn" id="showBtn" aria-label="Show in big letters" title="Show big">⤢</button>
+  </div>
+
+  <nav class="cats" id="cats"></nav>
+  <main class="grid" id="grid"></main>
+
+  <div class="sos-wrap"><button class="sos" id="sos">🆘 <span id="sosTxt">I need help now</span></button></div>
+
+  <!-- body map -->
+  <div class="sheet hidden" id="bodySheet">
+    <div class="sheet-in">
+      <h2 id="bodyH">Where does it hurt?</h2>
+      <svg class="body" id="body" viewBox="0 0 200 330" aria-label="Body, tap where it hurts">
+        <g class="part" data-p="head"><circle cx="100" cy="36" r="26"/></g>
+        <g class="part" data-p="throat"><rect x="88" y="62" width="24" height="16" rx="6"/></g>
+        <g class="part" data-p="chest"><rect x="66" y="80" width="68" height="50" rx="14"/></g>
+        <g class="part" data-p="stomach"><rect x="70" y="132" width="60" height="50" rx="14"/></g>
+        <g class="part" data-p="arm"><rect x="38" y="84" width="24" height="96" rx="12"/><rect x="138" y="84" width="24" height="96" rx="12"/></g>
+        <g class="part" data-p="hand"><circle cx="50" cy="194" r="12"/><circle cx="150" cy="194" r="12"/></g>
+        <g class="part" data-p="back"><rect x="72" y="184" width="56" height="22" rx="10"/></g>
+        <g class="part" data-p="leg"><rect x="72" y="208" width="24" height="96" rx="12"/><rect x="104" y="208" width="24" height="96" rx="12"/></g>
+        <g class="part" data-p="foot"><ellipse cx="80" cy="314" rx="16" ry="9"/><ellipse cx="120" cy="314" rx="16" ry="9"/></g>
+      </svg>
+      <h3 id="scaleH">How bad is it?</h3>
+      <div class="scale" id="scale"></div>
+      <button class="close" data-close>Done</button>
+    </div>
+  </div>
+
+  <!-- big show -->
+  <div class="show hidden" id="show" role="dialog" aria-label="Big text"><p id="showTxt"></p><small id="showHint">Tap to close · turn the phone to show someone</small></div>
+
+  <!-- settings -->
+  <div class="sheet hidden" id="setSheet">
+    <div class="sheet-in">
+      <h2>Make it yours</h2>
+      <label class="fld"><span>Type anything to say it</span>
+        <div class="type-row"><input id="typeIn" placeholder="e.g. Please call my son Rahul" autocomplete="off"><button class="go" id="typeGo">Say</button></div></label>
+      <label class="fld"><span>Save my own phrase (it appears in "Mine")</span>
+        <div class="type-row"><input id="myIn" placeholder="e.g. My name is Asha. I had a stroke." autocomplete="off"><button class="go" id="myAdd">Add</button></div></label>
+      <ul class="mine" id="mineList"></ul>
+      <div class="fld"><span>Voice speed</span><input type="range" id="rate" min="0.6" max="1.3" step="0.1"></div>
+      <div class="fld"><span>Tile size</span><div class="seg" id="sizeSeg"><button data-s="s">Smaller</button><button data-s="m">Normal</button><button data-s="l">Huge</button></div></div>
+      <div class="fld"><span>Press and hold to say (stops accidental taps)</span><div class="seg" id="holdSeg"><button data-h="0">Off</button><button data-h="1">On</button></div></div>
+      <p class="note" id="voiceNote"></p>
+      <p class="note">Bol is free and works without internet. Nothing you say is recorded or sent anywhere. Made by Dev Agarwal.</p>
+      <button class="close" data-close>Done</button>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</div>
+</body>
+</html>
