@@ -184,7 +184,7 @@
   if (window.AndroidBridge || !/Android/i.test(navigator.userAgent) || sessionStorage.getItem('getapp-x')) return;
   const a = document.createElement('div');
   a.className = 'getapp';
-  a.innerHTML = '<a href="bol.apk" download>📲 Get the Android app <small>works offline, speaks with the phone's own voice</small></a><button aria-label="Hide">✕</button>';
+  a.innerHTML = '<a href="bol.apk" download>📲 Get the Android app <small>works offline, speaks with the phone’s own voice</small></a><button aria-label="Hide">✕</button>';
   a.style.cssText = 'position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:50;display:flex;align-items:center;gap:6px;background:#ffd166;color:#1c1b4b;border-radius:16px;padding:10px 8px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:800;max-width:540px;margin:0 auto';
   a.querySelector('a').style.cssText = 'flex:1;color:inherit;text-decoration:none;line-height:1.2';
   a.querySelector('small').style.cssText = 'display:block;font-weight:500;opacity:.75;font-size:.8rem';
